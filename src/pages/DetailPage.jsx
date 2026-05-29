@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useFavorites } from "../context/FavoritesContext";
-import shared from "./pages.module.css";
+import shared from "./Pages.module.css";
 import styles from "./DetailPage.module.css";
 
 const DetailPage = () => {

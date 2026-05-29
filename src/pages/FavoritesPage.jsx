@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useFavorites } from "../context/FavoritesContext";
-import shared from "./pages.module.css";
+import shared from "./Pages.module.css";
 import styles from "./FavoritesPage.module.css";
 
 const FavoritesPage = () => {
