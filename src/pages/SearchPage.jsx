@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import styles from "./pages.module.css";
+import styles from "./Pages.module.css";
 
 const SearchPage = () => {
   const [books, setBooks] = useState([]);

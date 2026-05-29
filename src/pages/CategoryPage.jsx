@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import styles from "./pages.module.css";
+import styles from "./Pages.module.css";
 
 const CategoryPage = () => {
   const [books, setBooks] = useState([]);
