@@ -1,0 +1,164 @@
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s;
+  font-family: inherit;
+}
+
+.backBtn:hover {
+  color: var(--text-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 540px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .cover {
+    max-width: 160px;
+  }
+}
+
+.cover {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 2 / 3;
+  background: #f0ede8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  font-size: 52px;
+  color: #ccc;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.author {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.metaTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.metaTable tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.metaTable tr:last-child {
+  border-bottom: none;
+}
+
+.metaTable td {
+  padding: 9px 0;
+  vertical-align: top;
+}
+
+.metaLabel {
+  color: var(--text-muted);
+  width: 110px;
+}
+
+.metaValue {
+  color: var(--text-primary);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 11px;
+  padding: 2px 8px;
+  color: var(--text-secondary);
+  margin: 2px 2px 2px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btnRead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.15s;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btnRead:hover {
+  background: var(--green-dark);
+}
+
+.btnFav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.btnFav:hover {
+  background: var(--bg);
+}
+
+.btnFavActive {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
