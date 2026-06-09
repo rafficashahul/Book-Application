@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import BookCard from "../components/BookCard";
+import SkeletonGrid from "../components/SkeletonGrid";
 import styles from "./Pages.module.css";
 
 const SearchPage = () => {
@@ -11,28 +12,44 @@ const SearchPage = () => {
   const [hasNext, setHasNext] = useState(false);
 
   const [searchParams] = useSearchParams();
-
   const query = searchParams.get("q") || "";
 
+  const prefetchNext = (q, pageNum, nextUrl) => {
+    if (!nextUrl) return;
+    const key = `search-${q}-${pageNum + 1}`;
+    if (sessionStorage.getItem(key)) return;
+    fetch(nextUrl)
+      .then((r) => r.json())
+      .then((d) => sessionStorage.setItem(key, JSON.stringify(d)))
+      .catch(() => {});
+  };
+
   const fetchBooks = async (q, pageNum) => {
+    const key = `search-${q}-${pageNum}`;
+    const cached = sessionStorage.getItem(key);
+
+    if (cached) {
+      const data = JSON.parse(cached);
+      setBooks(data.results || []);
+      setHasNext(!!data.next);
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
 
       const res = await fetch(
-        `https://gutendex.com/books/?search=${encodeURIComponent(
-          q
-        )}&page=${pageNum}`
+        `https://gutendex.com/books/?search=${encodeURIComponent(q)}&page=${pageNum}`
       );
 
-      if (!res.ok) {
-        throw new Error("Failed to fetch books");
-      }
+      if (!res.ok) throw new Error("Failed to fetch books");
 
       const data = await res.json();
 
       setBooks(data.results || []);
       setHasNext(!!data.next);
+      prefetchNext(q, pageNum, data.next);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -45,35 +62,23 @@ const SearchPage = () => {
       setBooks([]);
       return;
     }
-
     setPage(1);
     fetchBooks(query, 1);
   }, [query]);
 
   const goNext = () => {
     const next = page + 1;
-
     setPage(next);
     fetchBooks(query, next);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const goPrev = () => {
     if (page === 1) return;
-
     const prev = page - 1;
-
     setPage(prev);
     fetchBooks(query, prev);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -97,25 +102,22 @@ const SearchPage = () => {
       )}
 
       <>
-        {loading && (
-          <div className={styles.statusBox} aria-live="polite">
-            <span className={styles.statusBoxIcon}>⏳</span>
-            Loading books…
-          </div>
-        )}
+        {loading && <SkeletonGrid count={12} />}
 
-        {query && books.length === 0 && !loading && (
+        {!loading && query && books.length === 0 && (
           <div className={styles.statusBox}>
             <span className={styles.statusBoxIcon}>🔎</span>
             No books found for &ldquo;{query}&rdquo;
           </div>
         )}
 
-        <div className={styles.booksGrid}>
-          {books.map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
-        </div>
+        {!loading && (
+          <div className={styles.booksGrid}>
+            {books.map((book) => (
+              <BookCard key={book.id} book={book} />
+            ))}
+          </div>
+        )}
 
         {books.length > 0 && (
           <div className={styles.pagination}>
@@ -126,11 +128,7 @@ const SearchPage = () => {
             >
               ← Previous
             </button>
-
-            <span className={styles.pageInfo}>
-              Page {page}
-            </span>
-
+            <span className={styles.pageInfo}>Page {page}</span>
             <button
               className={styles.pageBtn}
               onClick={goNext}
